@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyBuddy AI · Turn your notes into flashcards</title>
+  <meta name="description" content="Paste your study notes and AI turns them into flashcards you can flip through. Free, runs in your browser.">
+  <meta property="og:title" content="StudyBuddy AI">
+  <meta property="og:description" content="Paste your notes, get flashcards made by AI.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <h1>StudyBuddy <span class="accent">AI</span></h1>
+    <p class="lead">Paste your notes. AI turns them into flashcards. Click a card to flip it.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>1. Your Gemini API key</h2>
+      <p class="hint">
+        Free from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.
+        It is sent only to Google, never to this site.
+      </p>
+      <div class="row">
+        <input type="password" id="api-key" placeholder="Paste your API key" autocomplete="off">
+        <label class="check"><input type="checkbox" id="remember"> Remember on this device</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>2. Your notes</h2>
+        <button type="button" class="btn ghost" id="demo">See a demo (no key needed)</button>
+      </div>
+      <textarea id="notes" placeholder="Paste a chapter, lecture notes or anything you want to learn…"></textarea>
+      <div class="row">
+        <label>Cards
+          <select id="count">
+            <option>5</option>
+            <option selected>10</option>
+            <option>15</option>
+          </select>
+        </label>
+        <button type="button" class="btn primary" id="make">Make flashcards</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </section>
+
+    <section id="deck-section" hidden>
+      <div class="head">
+        <h2 id="deck-title">Your flashcards</h2>
+        <button type="button" class="btn ghost" id="shuffle">Shuffle</button>
+      </div>
+      <div class="deck" id="deck"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    Built by <a href="https://github.com/S-Pranjal1111">Pranjal</a> ·
+    <a href="https://github.com/S-Pranjal1111/study-buddy-ai">Source on GitHub</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+:root {
+  --bg: #f7f5ef; --card: #ffffff; --ink: #1c1b18; --muted: #66625a; --line: #e6e1d6;
+  --accent: #c2410c; --accent-soft: #fdeee4; --back: #fff7ed;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141311; --card: #1d1c19; --ink: #f1eee8; --muted: #a39e94; --line: #322f2a;
+    --accent: #fb923c; --accent-soft: #3a2415; --back: #2a1f16;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 960px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+.top { padding-top: 48px; padding-bottom: 20px; }
+.top h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -0.02em; }
+.accent { color: var(--accent); }
+.lead { margin: 6px 0 0; color: var(--muted); font-size: 1.1rem; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 18px; }
+h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.head h2 { margin: 0; }
+.hint { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.row > input { flex: 1; min-width: 220px; }
+.row label { display: flex; gap: 8px; align-items: center; font-size: 0.92rem; }
+.check input { width: auto; }
+
+input, select, textarea {
+  font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px;
+}
+textarea { width: 100%; min-height: 200px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.btn { font: inherit; font-weight: 600; border-radius: 9px; padding: 9px 18px; border: 1px solid transparent; cursor: pointer; }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.ghost { background: var(--accent-soft); color: var(--accent); padding: 6px 12px; font-size: 0.9rem; }
+.btn:disabled { opacity: 0.55; cursor: wait; }
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.status { min-height: 1.5em; margin: 10px 0 0; color: var(--muted); }
+.status.error { color: #dc2626; }
+
+/* Flashcards: each card has a front and a back; the "flipped" class turns it over. */
+.deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 30px; }
+.flashcard { perspective: 1000px; height: 190px; cursor: pointer; border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; }
+.flashcard .inner { position: relative; width: 100%; height: 100%; transition: transform 0.45s; transform-style: preserve-3d; }
+.flashcard.flipped .inner { transform: rotateY(180deg); }
+.flashcard .side {
+  position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px;
+  border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; justify-content: center;
+  overflow: auto;
+}
+.flashcard .front { background: var(--card); font-weight: 600; font-size: 1.05rem; }
+.flashcard .back { background: var(--back); transform: rotateY(180deg); }
+.flashcard .tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; font-weight: 700; }
+.flashcard:focus-visible .inner { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 14px; }
+
+.foot { color: var(--muted); font-size: 0.9rem; padding-bottom: 40px; }
