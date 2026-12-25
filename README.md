@@ -31,6 +31,7 @@ Then open http://localhost:8000.
 | `index.html` | The page layout |
 | `style.css` | Styles, including the flip animation |
 | `quiz.js` | Quiz mode: options, score and retrying missed questions |
+| `decks.js` | Saving, opening and deleting decks in the browser |
 | `app.js` | The prompt, the Gemini API call and the flashcards (with comments explaining each step) |
 
 ## Roadmap
@@ -38,7 +39,7 @@ Then open http://localhost:8000.
 - [x] Notes to flashcards
 - [x] Quiz mode with a score
 - [ ] Upload a PDF instead of pasting text
-- [ ] Save decks to study later
+- [x] Save decks to study later (kept in your browser)
 
 ## Built with
 

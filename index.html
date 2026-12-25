@@ -17,6 +17,11 @@
   </header>
 
   <main class="wrap">
+    <section class="card" id="saved-section" hidden>
+      <h2>Saved decks</h2>
+      <ul class="saved-list" id="saved-list"></ul>
+    </section>
+
     <section class="card">
       <h2>1. Your Gemini API key</h2>
       <p class="hint">
@@ -53,6 +58,7 @@
         <h2 id="deck-title">Your flashcards</h2>
         <div class="actions">
           <button type="button" class="btn ghost" id="shuffle">Shuffle</button>
+          <button type="button" class="btn ghost" id="save-deck">Save deck</button>
           <button type="button" class="btn primary" id="start-quiz">Start quiz</button>
         </div>
       </div>
@@ -67,6 +73,7 @@
   </footer>
 
   <script src="quiz.js"></script>
+  <script src="decks.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
