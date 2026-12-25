@@ -209,3 +209,5 @@ $("demo").addEventListener("click", () => {
   showDeck("Photosynthesis basics (demo)", DEMO_CARDS);
   setStatus("This is a demo with ready-made cards. Add your key to make cards from your own notes.");
 });
+
+renderDecks(); // show decks saved on earlier visits (see decks.js)
