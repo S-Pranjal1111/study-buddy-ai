@@ -60,4 +60,21 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 .flashcard .tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; font-weight: 700; }
 .flashcard:focus-visible .inner { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 14px; }
 
+/* Quiz */
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.quiz-question { font-size: 1.2rem; font-weight: 600; margin: 6px 0 14px; }
+.quiz-question:focus { outline: none; }
+.options { display: grid; gap: 10px; }
+.option {
+  font: inherit; color: inherit; text-align: left; padding: 12px 14px; cursor: pointer;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+}
+.option:hover:not(:disabled), .option:focus-visible { border-color: var(--accent); }
+.option:disabled { cursor: default; }
+.option.right { border: 2px solid #16a34a; }
+.option.wrong { border: 2px solid #dc2626; }
+#quiz .status { margin-bottom: 12px; }
+.missed { padding-left: 20px; }
+.missed li { margin-bottom: 8px; }
+
 .foot { color: var(--muted); font-size: 0.9rem; padding-bottom: 40px; }

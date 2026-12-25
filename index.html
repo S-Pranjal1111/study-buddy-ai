@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>StudyBuddy AI · Turn your notes into flashcards</title>
+  <title>StudyBuddy AI · Turn your notes into flashcards and quizzes</title>
   <meta name="description" content="Paste your study notes and AI turns them into flashcards you can flip through. Free, runs in your browser.">
   <meta property="og:title" content="StudyBuddy AI">
   <meta property="og:description" content="Paste your notes, get flashcards made by AI.">
@@ -13,7 +13,7 @@
 <body>
   <header class="wrap top">
     <h1>StudyBuddy <span class="accent">AI</span></h1>
-    <p class="lead">Paste your notes. AI turns them into flashcards. Click a card to flip it.</p>
+    <p class="lead">Paste your notes. AI turns them into flashcards and a quiz.</p>
   </header>
 
   <main class="wrap">
@@ -51,8 +51,12 @@
     <section id="deck-section" hidden>
       <div class="head">
         <h2 id="deck-title">Your flashcards</h2>
-        <button type="button" class="btn ghost" id="shuffle">Shuffle</button>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="shuffle">Shuffle</button>
+          <button type="button" class="btn primary" id="start-quiz">Start quiz</button>
+        </div>
       </div>
+      <div class="card" id="quiz" hidden></div>
       <div class="deck" id="deck"></div>
     </section>
   </main>
@@ -62,6 +66,7 @@
     <a href="https://github.com/S-Pranjal1111/study-buddy-ai">Source on GitHub</a>
   </footer>
 
+  <script src="quiz.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
