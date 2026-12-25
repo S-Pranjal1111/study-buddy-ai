@@ -77,6 +77,11 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 .missed { padding-left: 20px; }
 .missed li { margin-bottom: 8px; }
 
+/* PDF upload */
+.pdf-hint { margin: 0; }
+#pdf-name { overflow-wrap: anywhere; }
+.dropping { outline: 2px dashed var(--accent); outline-offset: 3px; }
+
 /* Saved decks */
 .saved-list { list-style: none; margin: 0; padding: 0; }
 .saved-deck { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 0; }

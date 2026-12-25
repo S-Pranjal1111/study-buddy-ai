@@ -13,7 +13,7 @@
 <body>
   <header class="wrap top">
     <h1>StudyBuddy <span class="accent">AI</span></h1>
-    <p class="lead">Paste your notes. AI turns them into flashcards and a quiz.</p>
+    <p class="lead">Paste your notes or upload a PDF. AI turns them into flashcards and a quiz.</p>
   </header>
 
   <main class="wrap">
@@ -34,12 +34,21 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="notes-card">
       <div class="head">
         <h2>2. Your notes</h2>
         <button type="button" class="btn ghost" id="demo">See a demo (no key needed)</button>
       </div>
       <textarea id="notes" placeholder="Paste a chapter, lecture notes or anything you want to learn…"></textarea>
+      <div class="row">
+        <button type="button" class="btn ghost" id="choose-pdf">Upload a PDF</button>
+        <input type="file" id="pdf-file" accept="application/pdf,.pdf" aria-label="PDF file" hidden>
+        <span class="hint pdf-hint">or drop one here (up to 10 MB). It is sent only to Google.</span>
+      </div>
+      <div class="row" id="pdf-attached" hidden>
+        <strong id="pdf-name"></strong>
+        <button type="button" class="btn ghost" id="remove-pdf">Remove PDF</button>
+      </div>
       <div class="row">
         <label>Cards
           <select id="count">
@@ -74,6 +83,7 @@
 
   <script src="quiz.js"></script>
   <script src="decks.js"></script>
+  <script src="pdf.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
