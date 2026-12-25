@@ -1,7 +1,7 @@
 // StudyBuddy AI: turns study notes into flashcards using Google Gemini.
 //
 // The whole idea in 4 steps:
-//   1. Read the notes the user pasted.
+//   1. Read the notes the user pasted (or the PDF they attached, see pdf.js).
 //   2. Build a PROMPT: instructions for the AI, with the notes inside.
 //   3. Send the prompt to Gemini's API (a web address that runs the AI) with the user's API key.
 //   4. Gemini answers with JSON (structured data), which we turn into flashcards on the page.
@@ -19,9 +19,10 @@ const $ = (id) => document.getElementById(id);
 // Step 2: the prompt. This is just text, but it is the most important
 // part: it tells the AI exactly what we want and in what shape.
 // ------------------------------------------------------------------
-function buildPrompt(notes, count) {
+function buildPrompt(notes, count, hasPdf) {
+  const source = hasPdf ? (notes ? "the attached PDF and the notes below" : "the attached PDF") : "the notes below";
   return `You are a helpful study assistant.
-Make exactly ${count} flashcards from the notes below.
+Make exactly ${count} flashcards from ${source}.
 
 Rules:
 - Each card tests ONE important fact or idea from the notes.
@@ -32,11 +33,7 @@ Rules:
 - Questions and right answers only use information that is in the notes.
 - Write in the same language as the notes.
 - Also give the notes a short title (max 6 words).
-
-Notes:
-"""
-${notes}
-"""`;
+${notes ? `\nNotes:\n"""\n${notes}\n"""` : ""}`;
 }
 
 // The SCHEMA tells Gemini the exact JSON shape to answer with,
@@ -66,7 +63,11 @@ const SCHEMA = {
 // Step 3: call the API. fetch() sends a request over the internet and
 // waits for the answer. "async/await" means "wait here until it's back".
 // ------------------------------------------------------------------
-async function askGemini(apiKey, prompt) {
+async function askGemini(apiKey, prompt, pdf) {
+  // A message to Gemini is a list of "parts". The PDF, if there is one, is its own part.
+  const messageParts = [{ text: prompt }];
+  if (pdf) messageParts.unshift({ inlineData: { mimeType: "application/pdf", data: pdf.data } });
+
   const response = await fetch(API_URL, {
     method: "POST", // POST = "here is some data, please process it"
     headers: {
@@ -74,7 +75,7 @@ async function askGemini(apiKey, prompt) {
       "x-goog-api-key": apiKey,           // proves who is asking (and who pays)
     },
     body: JSON.stringify({
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      contents: [{ role: "user", parts: messageParts }],
       generationConfig: {
         responseMimeType: "application/json", // "answer in JSON, not normal text"
         responseSchema: SCHEMA,               // "...and in exactly this shape"
@@ -144,12 +145,13 @@ $("make").addEventListener("click", async () => {
   const count = Number($("count").value);
 
   if (!apiKey) return setStatus("Paste your Gemini API key first (step 1).", true);
-  if (notes.length < 50) return setStatus("Paste a bit more text: at least a few sentences.", true);
+  const pdf = attachedPdf; // set in pdf.js when a PDF is attached
+  if (!pdf && notes.length < 50) return setStatus("Paste a few sentences of notes, or upload a PDF.", true);
 
   $("make").disabled = true;
-  setStatus("Reading your notes and making flashcards… (usually 5–15 seconds)");
+  setStatus(`Reading your notes and making flashcards… (${pdf ? "a PDF can take up to a minute" : "usually 5–15 seconds"})`);
   try {
-    const result = await askGemini(apiKey, buildPrompt(notes.slice(0, 30000), count));
+    const result = await askGemini(apiKey, buildPrompt(notes.slice(0, 30000), count, Boolean(pdf)), pdf);
     if (!result.cards?.length) throw new Error("No flashcards came back. Try again with more notes.");
     showDeck(result.title, result.cards);
     setStatus(`Made ${result.cards.length} flashcards. Click a card to see the answer.`);
@@ -206,6 +208,7 @@ const DEMO_CARDS = [
 ];
 $("demo").addEventListener("click", () => {
   $("notes").value = DEMO_NOTES;
+  removePdf();
   showDeck("Photosynthesis basics (demo)", DEMO_CARDS);
   setStatus("This is a demo with ready-made cards. Add your key to make cards from your own notes.");
 });
